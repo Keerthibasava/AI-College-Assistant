@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>AI College Assistant</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="chat-card">
+
+        <h1>🎓 AI College Assistant</h1>
+
+        <p class="subtitle">
+            AI-powered chatbot for college admissions, fees, hostel and placements.
+        </p>
+
+        <div class="stats-box">
+
+            <h3>📊 Project Information</h3>
+
+            <p><strong>ML Algorithm:</strong> Logistic Regression</p>
+            <p><strong>NLP Technique:</strong> TF-IDF Vectorization</p>
+            <p><strong>Framework:</strong> Flask</p>
+            <p><strong>Supported Topics:</strong> Admissions, Fees, Hostel, Placements</p>
+
+        </div>
+
+        <div class="college-info">
+
+            <h3>📌 College Information</h3>
+
+            <p><strong>College:</strong> ABC Engineering College</p>
+            <p><strong>Affiliation:</strong> JNTUK</p>
+            <p><strong>Accreditation:</strong> NAAC A Grade</p>
+
+            <hr>
+
+            <h4>🎓 Admissions</h4>
+
+            <p>Admissions through AP EAPCET and Management Quota.</p>
+
+            <hr>
+
+            <h4>💰 Fee Structure</h4>
+
+            <p>Tuition Fee: ₹70,000/year</p>
+
+            <hr>
+
+            <h4>🏠 Hostel</h4>
+
+            <p>Separate hostels available for boys and girls.</p>
+
+            <hr>
+
+            <h4>💼 Placements</h4>
+
+            <p>Highest Package: ₹12 LPA</p>
+            <p>Average Package: ₹4.5 LPA</p>
+
+        </div>
+
+        <select id="query" onchange="toggleTextbox()">
+
+            <option value="">
+                Select a Query
+            </option>
+
+            <option value="Admission process">
+                Admission Process
+            </option>
+
+            <option value="Fee details">
+                Fee Details
+            </option>
+
+            <option value="Hostel facility">
+                Hostel Facility
+            </option>
+
+            <option value="Placement details">
+                Placement Details
+            </option>
+
+            <option value="other">
+                Ask Your Own Question
+            </option>
+
+        </select>
+
+        <input
+            type="text"
+            id="customQuery"
+            placeholder="Type your question..."
+            style="display:none;"
+        >
+
+        <button onclick="sendMessage()">
+            Ask AI Assistant
+        </button>
+
+        <div id="reply" class="response-box">
+
+            🤖 Welcome! Ask me anything about admissions, fees, hostel or placements.
+
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+
+function toggleTextbox(){
+
+    let selected =
+        document.getElementById("query").value;
+
+    let textbox =
+        document.getElementById("customQuery");
+
+    if(selected === "other"){
+        textbox.style.display = "block";
+    }
+    else{
+        textbox.style.display = "none";
+    }
+}
+
+function sendMessage(){
+
+    let selected =
+        document.getElementById("query").value;
+
+    let message = "";
+
+    if(selected === "other"){
+        message =
+            document.getElementById("customQuery").value;
+    }
+    else{
+        message = selected;
+    }
+
+    fetch("/get", {
+
+        method: "POST",
+
+        headers: {
+            "Content-Type":
+            "application/x-www-form-urlencoded"
+        },
+
+        body: "msg=" + encodeURIComponent(message)
+
+    })
+
+    .then(response => response.text())
+
+    .then(data => {
+
+        document.getElementById("reply")
+        .innerHTML = "🤖 " + data;
+
+    });
+
+}
+
+</script>
+
+</body>
+</html>

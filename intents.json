@@ -1,0 +1,63 @@
+{
+  "intents": [
+    {
+  "tag": "admission",
+  "patterns": [
+    "Admission process",
+    "How to apply",
+    "Admission details",
+    "Admissions",
+    "College admission"
+  ],
+  "responses": [
+    "Admissions are available through EAPCET and management quota."
+  ]
+},
+
+    {
+  "tag": "fees",
+  "patterns": [
+    "Fee details",
+    "Tuition fee",
+    "College fees",
+    "Fee structure",
+    "How much is the fee",
+    "Fees"
+  ],
+  "responses": [
+    "The annual tuition fee is approximately ₹70,000."
+  ]
+},
+
+    {
+      "tag": "hostel",
+      "patterns": [
+        "Hostel facility",
+        "Hostel available",
+        "Hostel details",
+        "Hostel",
+        "Hostel accomodation ",
+        "Hostel payment"
+      ],
+      "responses": [
+        "Separate hostel facilities are available for boys and girls."
+      ]
+    },
+
+    {
+      "tag": "placements",
+      "patterns": [
+        "Placement details",
+        "Placement statistics",
+        "Highest package",
+        "Placement companies",
+        "Placements",
+        "Average package"
+
+      ],
+      "responses": [
+        "Top companies visit every year and the highest package varies by batch."
+      ]
+    }
+  ]
+}
